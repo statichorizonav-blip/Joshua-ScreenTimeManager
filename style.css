@@ -10,13 +10,100 @@ body {
   font-size: 18px;
   line-height: 1.5;
   color: #1f2933;
-  background: #f5f7fa;
+  background-color: #dce8f2;
+  background-image:
+    linear-gradient(rgba(245, 247, 250, 0.78), rgba(245, 247, 250, 0.78)),
+    url("https://upload.wikimedia.org/wikipedia/commons/d/da/Airbus_A350-900_%289V-SHF%29_Singapore_airlines_in_Brisbane_%28BNE%29.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 main {
   max-width: 720px;
   margin: 0 auto;
   padding: 24px 16px;
+}
+
+.top-controls {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#dark-mode-toggle {
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  appearance: none;
+  border: 2px solid #52606d;
+  border-radius: 999px;
+  background: #d9e2ec;
+  cursor: pointer;
+  position: relative;
+}
+
+#dark-mode-toggle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 160ms ease;
+}
+
+#dark-mode-toggle:checked {
+  background: #2f80c3;
+}
+
+#dark-mode-toggle:checked::before {
+  transform: translateX(18px);
+}
+
+#dark-mode-toggle:focus-visible {
+  outline: 3px solid #2f80c3;
+  outline-offset: 3px;
+}
+
+#theme-status {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #9b2c2c;
+}
+
+.side-link {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  z-index: 1;
+  width: 136px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #12355b;
+  color: #ffffff;
+  font-size: 0.8rem;
+  text-align: center;
+  text-decoration: none;
+  transform: translateY(-50%);
+}
+
+.side-link:hover,
+.side-link:focus-visible {
+  background: #24527d;
 }
 
 h1 {
@@ -28,4 +115,318 @@ h1 {
 .tagline {
   margin: 0 0 24px;
   color: #52606d;
+}
+
+#start-tracking {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #12355b;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#start-tracking:disabled {
+  background: #52606d;
+  cursor: default;
+}
+
+#tracking-status {
+  margin-top: 16px;
+  font-weight: 700;
+  color: #12355b;
+}
+
+.app-library,
+.limit-settings {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #d9e2ec;
+}
+
+.app-library h2,
+.limit-settings h2 {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+}
+
+.app-library label,
+.limit-settings label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+
+.app-library input,
+.limit-settings input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#limit-app,
+#goal-app {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.app-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-choice select {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.selected-app-icon,
+.app-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.app-icon {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+#add-app,
+#set-limit {
+  display: block;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #12355b;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#app-list,
+#restricted-app-list {
+  padding-left: 20px;
+}
+
+#app-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.delete-app {
+  margin-left: auto;
+  border: 1px solid #9b2c2c;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #ffffff;
+  color: #9b2c2c;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.delete-app:hover,
+.delete-app:focus-visible {
+  background: #9b2c2c;
+  color: #ffffff;
+}
+
+.goals-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #d9e2ec;
+}
+
+.goals-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.goals-section label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 700;
+}
+
+.goals-section input {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  padding: 10px;
+  border: 1px solid #9fb3c8;
+  border-radius: 6px;
+  font: inherit;
+}
+
+#add-goal,
+#goal-list button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #12355b;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#add-goal {
+  margin-top: 16px;
+}
+
+#goal-list {
+  padding-left: 20px;
+}
+
+#goal-list li {
+  margin: 12px 0;
+}
+
+#goal-list button {
+  display: block;
+  margin-top: 8px;
+}
+
+.goal-completed {
+  display: block;
+  margin-top: 6px;
+  color: #245c3a;
+  font-weight: 700;
+}
+
+.rewards-chart {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.rewards-chart h3 {
+  margin: 0;
+  color: #12355b;
+}
+
+.rewards-chart p:last-child {
+  margin-bottom: 0;
+}
+
+.photo-credit {
+  margin-top: 28px;
+  font-size: 0.75rem;
+  color: #52606d;
+}
+
+.photo-credit a {
+  color: #12355b;
+}
+
+body.dark-mode {
+  color: #e6edf3;
+  background-color: #111820;
+  background-image:
+    linear-gradient(rgba(10, 16, 23, 0.86), rgba(10, 16, 23, 0.86)),
+    url("https://upload.wikimedia.org/wikipedia/commons/d/da/Airbus_A350-900_%289V-SHF%29_Singapore_airlines_in_Brisbane_%28BNE%29.jpg");
+}
+
+body.dark-mode h1,
+body.dark-mode .tracking-status,
+body.dark-mode #tracking-status,
+body.dark-mode .rewards-chart h3 {
+  color: #b7dcff;
+}
+
+body.dark-mode .side-link,
+body.dark-mode #start-tracking,
+body.dark-mode #set-limit,
+body.dark-mode #add-app,
+body.dark-mode #add-goal,
+body.dark-mode #goal-list button {
+  background: #24527d;
+  color: #ffffff;
+}
+
+body.dark-mode .side-link:hover,
+body.dark-mode .side-link:focus-visible {
+  background: #326c9f;
+}
+
+body.dark-mode input:not([type="checkbox"]),
+body.dark-mode select {
+  border-color: #526575;
+  background-color: #1d2935;
+  color: #e6edf3;
+}
+
+body.dark-mode .app-library,
+body.dark-mode .limit-settings,
+body.dark-mode .goals-section {
+  border-color: #465563;
+}
+
+body.dark-mode .rewards-chart {
+  background: rgba(26, 38, 51, 0.92);
+}
+
+body.dark-mode .photo-credit,
+body.dark-mode .photo-credit a,
+body.dark-mode .back-link {
+  color: #b7dcff;
+}
+
+body.dark-mode .delete-app {
+  border-color: #ff9a9a;
+  background: #1d2935;
+  color: #ffb3b3;
+}
+
+body.dark-mode .delete-app:hover,
+body.dark-mode .delete-app:focus-visible {
+  background: #9b2c2c;
+  color: #ffffff;
+}
+
+body.dark-mode .goal-completed {
+  color: #8fe0a8;
+}
+
+#effects-page ul {
+  padding-left: 24px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #12355b;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .side-link {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 20px auto;
+    transform: none;
+  }
 }

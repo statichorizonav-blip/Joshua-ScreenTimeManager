@@ -9,10 +9,100 @@
 </head>
 <body>
   <main>
-    <h1>My App</h1>
-    <p class="tagline">Built at the Computhink AI Coding Camp.</p>
+    <div class="top-controls">
+      <label class="theme-toggle" for="dark-mode-toggle">
+        <span>Dark mode</span>
+        <input id="dark-mode-toggle" type="checkbox" role="switch" aria-label="Dark mode">
+      </label>
+      <p id="theme-status" role="status" aria-live="polite"></p>
+    </div>
+    <a class="side-link" href="#screen-time-effects">Screen time effects</a>
 
-    <!-- Your app goes here. Build it one Must at a time with Copilot. -->
+    <section id="tracker-page" aria-label="Screen time tracker">
+      <h1>Screen Time Manager</h1>
+
+      <button id="start-tracking" type="button">Start tracking</button>
+      <p id="tracking-status" role="status" aria-live="polite"></p>
+
+      <p class="photo-credit">
+        Background photo:
+        <a href="https://commons.wikimedia.org/wiki/File:Airbus_A350-900_(9V-SHF)_Singapore_airlines_in_Brisbane_(BNE).jpg">
+          Airbus A350-900 in Brisbane by DS28
+        </a>
+        (CC BY-SA 4.0)
+      </p>
+
+      <section class="app-library" aria-labelledby="apps-heading">
+        <h2 id="apps-heading">Your apps</h2>
+        <p>Add app names here. This page cannot find or block installed apps automatically.</p>
+        <label for="app-name">App name</label>
+        <input id="app-name" type="text" placeholder="Example: Games">
+        <label for="app-icon">App icon image (optional)</label>
+        <input id="app-icon" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <button id="add-app" type="button">Add app</button>
+        <p id="app-status" role="status" aria-live="polite"></p>
+        <ul id="app-list"></ul>
+      </section>
+
+      <section class="limit-settings" aria-labelledby="limit-heading">
+        <h2 id="limit-heading">Set a limit</h2>
+        <label for="limit-app">Choose an app</label>
+        <div class="app-choice">
+          <select id="limit-app">
+            <option value="">Add an app first</option>
+          </select>
+          <img id="limit-app-icon" class="selected-app-icon" alt="" aria-hidden="true" hidden>
+        </div>
+
+        <label for="daily-limit">Daily limit (minutes)</label>
+        <input id="daily-limit" type="number" min="1" max="1440" inputmode="numeric">
+
+        <button id="set-limit" type="button">Set limit</button>
+        <p id="limit-status" role="status" aria-live="polite"></p>
+        <ul id="app-limit-list"></ul>
+      </section>
+
+      <section class="goals-section" aria-labelledby="goals-heading">
+        <h2 id="goals-heading">Screen time goals</h2>
+        <p>Choose a daily screen time amount and how many days to follow it.</p>
+        <p>When you finish a goal, mark it complete to earn 1 point.</p>
+        <label for="goal-app">Choose an app</label>
+        <div class="app-choice">
+          <select id="goal-app">
+            <option value="">Add an app first</option>
+          </select>
+          <img id="goal-app-icon" class="selected-app-icon" alt="" aria-hidden="true" hidden>
+        </div>
+
+        <label for="goal-screen-time">Daily screen time (minutes)</label>
+        <input id="goal-screen-time" type="number" min="1" max="1440" inputmode="numeric">
+
+        <label for="goal-duration">Duration (days)</label>
+        <input id="goal-duration" type="number" min="1" inputmode="numeric">
+
+        <button id="add-goal" type="button">Add goal</button>
+        <p id="goal-status" role="status" aria-live="polite"></p>
+        <ul id="goal-list"></ul>
+
+        <section class="rewards-chart" aria-labelledby="rewards-heading">
+          <h3 id="rewards-heading">Rewards chart</h3>
+          <p id="rewards-status" role="status" aria-live="polite"></p>
+          <p>Every 10 points earns 1 hour of bonus screen time.</p>
+        </section>
+      </section>
+    </section>
+
+    <section id="effects-page" aria-labelledby="effects-heading" hidden>
+      <h1 id="effects-heading">How too much screen time can affect you</h1>
+      <p>Spending a long time on screens without breaks may affect how you feel.</p>
+      <ul>
+        <li>Your eyes may feel tired or dry, and you might get a headache.</li>
+        <li>Using screens close to bedtime can make it harder to fall asleep.</li>
+        <li>Long periods sitting with a screen can leave less time for moving around.</li>
+      </ul>
+      <p>Taking breaks, looking away from the screen, and making time for sleep and movement can help. If you are worried, talk with a trusted adult.</p>
+      <a class="back-link" href="#tracker">Back to the screen time tracker</a>
+    </section>
   </main>
 
   <script src="script.js"></script>

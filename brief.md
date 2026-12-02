@@ -7,23 +7,23 @@ This file is public: write "a 13-year-old", never a real name or a school name.
 ## One-liner
 
 (MVP Plan Worksheet, Section 1)
-My app lets ___ ___.
+My app lets students manage their screen time and device usage.
 
 ## User + problem
 
 (MVP Plan Worksheet, Section 2)
-___ needs ___ because ___.
+__ needs ___ because ___.
 
 ## Musts + done when
 
 (MVP Plan Worksheet, Section 3. Build them one at a time.)
 
-- Must 1: ___
-  - Done when: I ___ and I see ___.
-- Must 2: ___
-  - Done when: I ___ and I see ___.
-- Must 3: ___
-  - Done when: I ___ and I see ___.
+- Must 1: A button to start the screen time tracker.
+  - Done when: I press the button and I see that the screen time tracking starts.
+- Must 2: Have a rewards system.
+  - Done when: I reached the daily screen time target and I see the system awarding bonus time.
+- Must 3: Walk users through the disadvantages of prolonged screen time usage.
+  - Done when: I go over the limit and I see that the app reminds me on how overusing my device impacts me negatively.
 
 ## Later: do not build
 
