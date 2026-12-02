@@ -139,6 +139,49 @@ h1 {
   color: #12355b;
 }
 
+.reset-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #9b2c2c;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.reset-controls h2 {
+  flex-basis: 100%;
+  margin: 0;
+  color: #1f2933;
+  font-size: 1.1rem;
+}
+
+.reset-button {
+  border: 2px solid #852323;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #9b2c2c;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset-button:hover,
+.reset-button:focus-visible {
+  background: #741d1d;
+  color: #ffffff;
+}
+
+#reset-status {
+  margin-top: 8px;
+  color: #52606d;
+  font-size: 0.85rem;
+}
+
 .app-library,
 .limit-settings {
   margin-top: 32px;
@@ -218,6 +261,40 @@ h1 {
   background: #12355b;
   color: #ffffff;
   font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#app-limit-list {
+  padding-left: 20px;
+}
+
+.app-limit-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0;
+}
+
+.app-countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.countdown-note {
+  color: #52606d;
+  font-size: 0.85rem;
+}
+
+.countdown-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #12355b;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -361,6 +438,7 @@ body.dark-mode #start-tracking,
 body.dark-mode #set-limit,
 body.dark-mode #add-app,
 body.dark-mode #add-goal,
+body.dark-mode .countdown-button,
 body.dark-mode #goal-list button {
   background: #24527d;
   color: #ffffff;
@@ -373,9 +451,27 @@ body.dark-mode .side-link:focus-visible {
 
 body.dark-mode input:not([type="checkbox"]),
 body.dark-mode select {
-  border-color: #526575;
+  border-color: #8798a8;
   background-color: #1d2935;
   color: #e6edf3;
+}
+
+body.dark-mode input[type="checkbox"] {
+  color-scheme: dark;
+}
+
+body.dark-mode input::placeholder {
+  color: #b7c5d3;
+  opacity: 1;
+}
+
+body.dark-mode option {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.dark-mode #theme-status {
+  color: #ffb3b3;
 }
 
 body.dark-mode .app-library,
@@ -404,6 +500,35 @@ body.dark-mode .delete-app:hover,
 body.dark-mode .delete-app:focus-visible {
   background: #9b2c2c;
   color: #ffffff;
+}
+
+body.dark-mode .reset-button {
+  border-color: #ff9a9a;
+  background: #9b2c2c;
+  color: #ffffff;
+}
+
+body.dark-mode .reset-button:hover,
+body.dark-mode .reset-button:focus-visible {
+  background: #741d1d;
+  color: #ffffff;
+}
+
+body.dark-mode .reset-controls {
+  border-color: #ff9a9a;
+  background: rgba(26, 38, 51, 0.96);
+}
+
+body.dark-mode .reset-controls h2 {
+  color: #e6edf3;
+}
+
+body.dark-mode #reset-status {
+  color: #b7c5d3;
+}
+
+body.dark-mode .countdown-note {
+  color: #b7c5d3;
 }
 
 body.dark-mode .goal-completed {

@@ -87,6 +87,9 @@ showCurrentPage();
 
 const startButton = document.getElementById("start-tracking");
 const trackingStatus = document.getElementById("tracking-status");
+const resetTrackingButton = document.getElementById("reset-tracking");
+const resetAllDataButton = document.getElementById("reset-all-data");
+const resetStatus = document.getElementById("reset-status");
 
 let trackingStart = appData.trackingStart || null;
 let timerId = null;
@@ -131,6 +134,43 @@ if (trackingStart) {
   startButton.textContent = "Tracking started";
 }
 
+resetTrackingButton.addEventListener("click", () => {
+  if (!window.confirm("Reset the tracking timer? Your apps, goals, rewards, and settings will stay saved.")) {
+    return;
+  }
+
+  const previousTrackingStart = appData.trackingStart;
+  delete appData.trackingStart;
+  if (!saveAppData(appData)) {
+    appData.trackingStart = previousTrackingStart;
+    resetStatus.textContent = "Could not reset tracking. Your saved data is unchanged.";
+    return;
+  }
+
+  trackingStart = null;
+  clearInterval(timerId);
+  timerId = null;
+  trackingStatus.textContent = "Tracking has been reset.";
+  startButton.disabled = false;
+  startButton.textContent = "Start tracking";
+  resetStatus.textContent = "Tracking reset. Your other saved data is unchanged.";
+});
+
+resetAllDataButton.addEventListener("click", () => {
+  if (!window.confirm("Delete all saved data, including your apps, icons, goals, limits, rewards, and dark mode setting? This cannot be undone.")) {
+    return;
+  }
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    resetStatus.textContent = "Could not delete saved data from this device.";
+    return;
+  }
+
+  window.location.reload();
+});
+
 const appNameInput = document.getElementById("app-name");
 const appIconInput = document.getElementById("app-icon");
 const addAppButton = document.getElementById("add-app");
@@ -142,6 +182,8 @@ const dailyLimitInput = document.getElementById("daily-limit");
 const setLimitButton = document.getElementById("set-limit");
 const limitStatus = document.getElementById("limit-status");
 const appLimitList = document.getElementById("app-limit-list");
+const countdownDisplays = new Map();
+let countdownIntervalId = null;
 
 function refreshAppSelect(select) {
   const selectedApp = select.value;
@@ -318,13 +360,99 @@ limitAppSelect.addEventListener("change", () => previewAppIcon(limitAppSelect, l
 
 function showSavedLimits() {
   appLimitList.replaceChildren();
+  countdownDisplays.clear();
 
   appData.appLimits.forEach((appLimit) => {
     const listItem = document.createElement("li");
-    listItem.textContent =
+    listItem.className = "app-limit-item";
+
+    const description = document.createElement("span");
+    description.textContent =
       `${appLimit.appName}: ${appLimit.dailyMinutes} minutes per day`;
+    listItem.appendChild(description);
+
+    const countdown = document.createElement("span");
+    countdown.className = "app-countdown";
+    countdown.setAttribute("role", "timer");
+    countdownDisplays.set(appLimit.appName, countdown);
+    listItem.appendChild(countdown);
+
+    const startButton = document.createElement("button");
+    startButton.type = "button";
+    startButton.className = "countdown-button";
+    startButton.textContent =
+      appLimit.countdownEndsAt > Date.now() ? "Restart countdown" : "Start countdown";
+    startButton.addEventListener("click", () => startAppCountdown(appLimit));
+    listItem.appendChild(startButton);
+
     appLimitList.appendChild(listItem);
   });
+
+  updateCountdowns();
+  keepCountdownsUpdated();
+}
+
+function formatCountdown(milliseconds) {
+  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updateCountdowns() {
+  appData.appLimits.forEach((appLimit) => {
+    const countdown = countdownDisplays.get(appLimit.appName);
+    if (!countdown) {
+      return;
+    }
+
+    const remaining = appLimit.countdownEndsAt
+      ? appLimit.countdownEndsAt - Date.now()
+      : 0;
+    if (remaining > 0) {
+      countdown.textContent = `Time left: ${formatCountdown(remaining)}`;
+    } else if (appLimit.countdownEndsAt) {
+      countdown.textContent = "Time's up";
+    } else {
+      countdown.textContent = "Countdown not started";
+    }
+  });
+}
+
+function keepCountdownsUpdated() {
+  const hasActiveCountdown = appData.appLimits.some(
+    (appLimit) => appLimit.countdownEndsAt > Date.now(),
+  );
+
+  if (hasActiveCountdown && countdownIntervalId === null) {
+    countdownIntervalId = setInterval(() => {
+      updateCountdowns();
+      keepCountdownsUpdated();
+    }, 1000);
+  } else if (!hasActiveCountdown && countdownIntervalId !== null) {
+    clearInterval(countdownIntervalId);
+    countdownIntervalId = null;
+  }
+}
+
+function startAppCountdown(appLimit) {
+  const previousEndTime = appLimit.countdownEndsAt;
+  appLimit.countdownEndsAt = Date.now() + appLimit.dailyMinutes * 60 * 1000;
+
+  if (!saveAppData(appData)) {
+    if (previousEndTime === undefined) {
+      delete appLimit.countdownEndsAt;
+    } else {
+      appLimit.countdownEndsAt = previousEndTime;
+    }
+    limitStatus.textContent = "Could not save this countdown on your device.";
+    return;
+  }
+
+  limitStatus.textContent = `${appLimit.appName}'s countdown started.`;
+  showSavedLimits();
 }
 
 limitAppSelect.addEventListener("change", () => {
@@ -352,6 +480,9 @@ setLimitButton.addEventListener("click", () => {
     (appLimit) => appLimit.appName === appName,
   );
   if (existingLimit) {
+    if (existingLimit.dailyMinutes !== dailyLimit) {
+      delete existingLimit.countdownEndsAt;
+    }
     existingLimit.dailyMinutes = dailyLimit;
   } else {
     appData.appLimits.push({ appName, dailyMinutes: dailyLimit });
